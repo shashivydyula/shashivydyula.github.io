@@ -954,6 +954,44 @@ body:not(.intro-active) .portfolio-shell {
 /* =========================================================
    SECTIONS & BENTO CARDS
    ========================================================= */
+.domain-bridge {
+  position: relative;
+  z-index: 2;
+  padding: 6px 0 18px;
+}
+
+.bridge-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.12), rgba(34, 211, 238, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.28);
+}
+
+.bridge-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--cyan);
+  font-size: 1.1rem;
+}
+
+.bridge-box p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.bridge-box strong {
+  color: var(--text-main);
+}
+
 .section {
   position: relative;
   z-index: 2;
@@ -967,7 +1005,7 @@ body:not(.intro-active) .portfolio-shell {
 }
 
 .section-head {
-  max-width: 680px;
+  max-width: 720px;
   margin-bottom: 34px;
 }
 
@@ -991,11 +1029,113 @@ body:not(.intro-active) .portfolio-shell {
   color: var(--text-muted);
 }
 
-/* Evolution Timeline Grid */
+/* Experience Stack + Timeline Grid */
+.experience-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.exp-card {
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(16, 27, 56, 0.92), rgba(9, 14, 30, 0.96));
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+}
+
+.exp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.exp-header h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  margin: 10px 0 4px;
+}
+
+.exp-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+.exp-clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 420px;
+}
+
+.exp-clients span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--text-main);
+}
+
+.exp-summary {
+  color: var(--text-main);
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+}
+
+.exp-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pillar-box {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(6, 10, 22, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.pillar-box h4 {
+  font-family: var(--font-display);
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-box ul,
+.evo-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.pillar-box li strong,
+.evo-bullets li strong {
+  color: var(--text-main);
+}
+
 .evolution-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+}
+
+.evolution-grid.three-up {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .evo-card {
@@ -1103,11 +1243,21 @@ body:not(.intro-active) .portfolio-shell {
   background: rgba(167, 139, 250, 0.26);
 }
 
-/* Bento Loadout */
+/* Bento Loadout & Competencies */
 .bento-loadout {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
   gap: 18px;
+}
+
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.loadout-span-2 {
+  grid-column: span 2;
 }
 
 .loadout-card {
@@ -1133,8 +1283,8 @@ body:not(.intro-active) .portfolio-shell {
 
 .loadout-card h3 {
   font-family: var(--font-display);
-  margin: 0 0 8px;
-  font-size: 1.2rem;
+  margin: 0 0 12px;
+  font-size: 1.18rem;
 }
 
 .loadout-card p {
@@ -1174,6 +1324,80 @@ body:not(.intro-active) .portfolio-shell {
 .project-featured {
   border-color: rgba(34, 211, 238, 0.4);
   background: linear-gradient(155deg, rgba(14, 26, 52, 0.88), rgba(10, 16, 34, 0.92));
+}
+
+.project-kaggle {
+  border-color: rgba(167, 139, 250, 0.55);
+  background: linear-gradient(155deg, rgba(30, 22, 62, 0.86), rgba(10, 16, 34, 0.94));
+  box-shadow: 0 16px 38px rgba(167, 139, 250, 0.12);
+}
+
+.btn-kaggle-glow {
+  border-color: rgba(167, 139, 250, 0.65);
+  background: rgba(167, 139, 250, 0.16);
+  color: #e9d5ff;
+}
+
+.btn-kaggle-glow:hover {
+  background: rgba(167, 139, 250, 0.28);
+}
+
+/* Credentials Grid */
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cred-card {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.cred-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  margin: 0 0 14px;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cred-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.cred-list li strong {
+  color: var(--text-main);
+}
+
+.muted-line {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.inline-link {
+  color: #ddd6fe;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.social-tile-highlight {
+  border-color: rgba(167, 139, 250, 0.48);
+  background: rgba(30, 22, 62, 0.58);
+}
+
+.social-tile-highlight i {
+  color: #c4b5fd;
 }
 
 .project-meta {
@@ -1328,12 +1552,20 @@ body:not(.intro-active) .portfolio-shell {
    ========================================================= */
 @media (max-width: 1024px) {
   .hero-grid,
-  .contact-panel {
+  .contact-panel,
+  .exp-pillars {
     grid-template-columns: 1fr;
   }
 
-  .evolution-grid {
+  .evolution-grid,
+  .evolution-grid.three-up,
+  .competency-grid,
+  .credentials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .loadout-span-2 {
+    grid-column: span 2;
   }
 
   .bento-loadout {
@@ -1374,9 +1606,21 @@ body:not(.intro-active) .portfolio-shell {
 
   .hero-metrics,
   .evolution-grid,
+  .evolution-grid.three-up,
+  .competency-grid,
+  .credentials-grid,
   .projects-grid,
   .contact-socials {
     grid-template-columns: 1fr;
+  }
+
+  .loadout-span-2 {
+    grid-column: span 1;
+  }
+
+  .bridge-box {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .stat-row {

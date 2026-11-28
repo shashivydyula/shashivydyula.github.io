@@ -170,9 +170,9 @@
     document.body.classList.add('intro-active');
     introEl.classList.remove('is-hidden', 'phase-charge', 'phase-fire', 'phase-explosion', 'phase-evolved', 'shake-impact');
 
-    hudStageBadge.textContent = 'STAGE 01 // POWER CHARGE';
-    hudRoleLabel.textContent = 'CLASS: CLINICIAN (10 YRS DDS)';
-    calloutSub.textContent = 'CLINICAL TO ANALYTICS';
+    hudStageBadge.textContent = 'STAGE 01 // CLINICAL ORIGIN';
+    hudRoleLabel.textContent = 'CLASS: DENTAL SURGEON (8 YRS CLINICAL)';
+    calloutSub.textContent = 'CLINICIAN TO HEALTHCARE IT';
     calloutMain.textContent = 'HADOUKEN!';
     setComboStep(1);
 
@@ -200,11 +200,11 @@
       spawnBurst(window.innerWidth * 0.54, window.innerHeight * 0.5, 95, 1.35);
     }, 2050));
 
-    // Phase 4: Business & Data Analyst Emerges
+    // Phase 4: Senior Business Analyst Emerges
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-evolved');
       hudStageBadge.textContent = 'TRANSFORMATION COMPLETE';
-      hudRoleLabel.textContent = 'CLASS: BUSINESS & DATA ANALYST';
+      hudRoleLabel.textContent = 'CLASS: SENIOR BUSINESS ANALYST (7+ YRS IT)';
       calloutSub.textContent = 'LEVEL UP // DR. SHASHIKANTH';
       calloutMain.textContent = 'BUSINESS ANALYST!';
       setComboStep(3);
@@ -256,7 +256,7 @@
     const isClinician = form === 'clinician';
     heroClinician.classList.toggle('active', isClinician);
     heroAnalyst.classList.toggle('active', !isClinician);
-    heroModeBadge.textContent = isClinician ? 'FORM I // CLINICIAN' : 'FORM II // BUSINESS ANALYST';
+    heroModeBadge.textContent = isClinician ? 'FORM I // DENTAL SURGEON' : 'FORM II // SENIOR BUSINESS ANALYST';
     formSwitchBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.form === form);
     });
