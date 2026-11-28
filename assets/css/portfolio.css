@@ -174,17 +174,18 @@ img {
 
 .hud-meter-fill {
   height: 100%;
-  width: 35%;
-  background: linear-gradient(90deg, var(--teal), var(--cyan), var(--gold-bright));
-  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  transition: background 0.8s ease, filter 0.6s ease;
 }
 
 .hadouken-intro.phase-fire .hud-meter-fill {
-  width: 72%;
+  background: linear-gradient(90deg, var(--teal), var(--cyan), var(--gold-bright));
+  filter: brightness(1.15);
 }
 
 .hadouken-intro.phase-evolved .hud-meter-fill {
-  width: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--gold), var(--gold-bright));
 }
 
 .hud-role-label {
@@ -857,7 +858,7 @@ body:not(.intro-active) .portfolio-shell {
   object-fit: contain;
   opacity: 0;
   transform: scale(0.92);
-  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .showcase-sprite.active {
@@ -876,7 +877,7 @@ body:not(.intro-active) .portfolio-shell {
 }
 
 .hero-showcase.is-blasting .showcase-blast {
-  animation: mini-hadouken 0.72s ease-out forwards;
+  animation: mini-hadouken 1.35s ease-out forwards;
 }
 
 @keyframes mini-hadouken {

@@ -15,6 +15,7 @@
   const heroClinician = document.getElementById('hero-sprite-clinician');
   const heroAnalyst = document.getElementById('hero-sprite-analyst');
   const heroModeBadge = document.getElementById('showcase-mode-badge');
+  const heroLvlBadge = document.getElementById('showcase-lvl');
   const heroTransformBtn = document.getElementById('hero-transform-btn');
   const formSwitchBtns = document.querySelectorAll('.form-switch-btn');
 
@@ -24,6 +25,7 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers = [];
+  let heroTimers = [];
   let introRaf = null;
   let particles = [];
   let shockwaves = [];
@@ -31,6 +33,11 @@
   function clearTimers() {
     timers.forEach((id) => clearTimeout(id));
     timers = [];
+  }
+
+  function clearHeroTimers() {
+    heroTimers.forEach((id) => clearTimeout(id));
+    heroTimers = [];
   }
 
   function setComboStep(step) {
@@ -170,9 +177,9 @@
     document.body.classList.add('intro-active');
     introEl.classList.remove('is-hidden', 'phase-charge', 'phase-fire', 'phase-explosion', 'phase-evolved', 'shake-impact');
 
-    hudStageBadge.textContent = 'STAGE 01 // CLINICAL ORIGIN';
-    hudRoleLabel.textContent = 'CLASS: DENTAL SURGEON (8 YRS CLINICAL)';
-    calloutSub.textContent = 'CLINICIAN TO HEALTHCARE IT';
+    hudStageBadge.textContent = 'CHAPTER I // DENTAL SURGEON';
+    hudRoleLabel.textContent = 'ROLE: DENTAL SURGEON (8 YRS CLINICAL)';
+    calloutSub.textContent = 'CLINICAL PRACTICE TO HEALTHCARE IT';
     calloutMain.textContent = 'HADOUKEN!';
     setComboStep(1);
 
@@ -180,41 +187,41 @@
       introRaf = requestAnimationFrame(renderIntroCanvas);
     }
 
-    // Phase 1: Clinician Charges
+    // Phase 1: Clinician Stance
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-charge');
       spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.52, 24, 0.45);
-    }, 80));
+    }, 100));
 
-    // Phase 2: Fire Hadouken!
+    // Phase 2: Hadouken Domain Shift
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
-      hudStageBadge.textContent = 'STAGE 02 // HADOUKEN SURGE';
+      hudStageBadge.textContent = 'HADOUKEN // DOMAIN TRANSITION';
       setComboStep(2);
       spawnBurst(window.innerWidth * 0.38, window.innerHeight * 0.5, 45, 0.9);
-    }, 1250));
+    }, 1700));
 
-    // Phase 3: Explosion & Metamorphosis
+    // Phase 3: Explosion & Transformation
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-explosion', 'shake-impact');
       spawnBurst(window.innerWidth * 0.54, window.innerHeight * 0.5, 95, 1.35);
-    }, 2050));
+    }, 2750));
 
-    // Phase 4: Senior Business Analyst Emerges
+    // Phase 4: Senior Business Analyst Chapter
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-evolved');
-      hudStageBadge.textContent = 'TRANSFORMATION COMPLETE';
-      hudRoleLabel.textContent = 'CLASS: SENIOR BUSINESS ANALYST (7+ YRS IT)';
-      calloutSub.textContent = 'LEVEL UP // DR. SHASHIKANTH';
+      hudStageBadge.textContent = 'CHAPTER II // SENIOR BUSINESS ANALYST';
+      hudRoleLabel.textContent = 'ROLE: SENIOR BUSINESS ANALYST (7+ YRS IT)';
+      calloutSub.textContent = 'DUAL EXPERTISE // DR. SHASHIKANTH';
       calloutMain.textContent = 'BUSINESS ANALYST!';
       setComboStep(3);
       spawnBurst(window.innerWidth * 0.72, window.innerHeight * 0.48, 55, 0.85);
-    }, 2480));
+    }, 3300));
 
     // Phase 5: Reveal Full Portfolio
     timers.push(setTimeout(() => {
       finishIntro();
-    }, 4400));
+    }, 5800));
   }
 
   // Ambient Background Particles for Portfolio
@@ -251,12 +258,15 @@
     requestAnimationFrame(tick);
   }
 
-  // Hero Interactive Fighter Toggle + Mini Hadouken Blast
+  // Hero Interactive Role Toggle + Slow Hadouken Transformation
   function setHeroForm(form) {
     const isClinician = form === 'clinician';
     heroClinician.classList.toggle('active', isClinician);
     heroAnalyst.classList.toggle('active', !isClinician);
-    heroModeBadge.textContent = isClinician ? 'FORM I // DENTAL SURGEON' : 'FORM II // SENIOR BUSINESS ANALYST';
+    heroModeBadge.textContent = isClinician ? 'CHAPTER I // DENTAL SURGEON' : 'CHAPTER II // SENIOR BUSINESS ANALYST';
+    if (heroLvlBadge) {
+      heroLvlBadge.textContent = isClinician ? '8 YRS CLINICAL' : '7+ YRS HEALTHCARE IT';
+    }
     formSwitchBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.form === form);
     });
@@ -264,18 +274,22 @@
 
   function triggerHeroTransformation() {
     if (!heroShowcase) return;
+    clearHeroTimers();
     setHeroForm('clinician');
     heroShowcase.classList.remove('is-blasting');
     void heroShowcase.offsetWidth;
-    setTimeout(() => {
+
+    heroTimers.push(setTimeout(() => {
       heroShowcase.classList.add('is-blasting');
-    }, 320);
-    setTimeout(() => {
+    }, 1250));
+
+    heroTimers.push(setTimeout(() => {
       setHeroForm('analyst');
-    }, 620);
-    setTimeout(() => {
+    }, 1950));
+
+    heroTimers.push(setTimeout(() => {
       heroShowcase.classList.remove('is-blasting');
-    }, 1050);
+    }, 2750));
   }
 
   skipBtn?.addEventListener('click', finishIntro);
@@ -293,7 +307,11 @@
 
   heroTransformBtn?.addEventListener('click', triggerHeroTransformation);
   formSwitchBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setHeroForm(btn.dataset.form));
+    btn.addEventListener('click', () => {
+      clearHeroTimers();
+      heroShowcase?.classList.remove('is-blasting');
+      setHeroForm(btn.dataset.form);
+    });
   });
 
   mobileMenuBtn?.addEventListener('click', () => {

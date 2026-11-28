@@ -17,7 +17,7 @@
     <td align="center">
       <img src="images/clinician-hadouken.png" alt="Clinician — Dental Surgeon (BDS)" width="220" />
       <br />
-      <sub><strong>Origin Form:</strong> Dental Surgeon (8 Yrs Clinical)</sub>
+      <sub><strong>Clinical Practice:</strong> Dental Surgeon (8 Yrs)</sub>
     </td>
     <td align="center">
       <strong>&nbsp;&nbsp;⚡ HADOUKEN &rarr;&nbsp;&nbsp;</strong>
@@ -25,7 +25,7 @@
     <td align="center">
       <img src="images/analyst-evolved.png" alt="Senior Business Analyst" width="220" />
       <br />
-      <sub><strong>Evolved Form:</strong> Senior Business Analyst (7+ Yrs Healthcare IT)</sub>
+      <sub><strong>Healthcare IT:</strong> Senior Business Analyst (7+ Yrs)</sub>
     </td>
   </tr>
 </table>
