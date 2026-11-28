@@ -11,7 +11,6 @@
   const hudChip2 = document.getElementById('hud-chip-2');
   const calloutSub = document.getElementById('callout-sub');
   const calloutMain = document.getElementById('callout-main');
-  const comboPills = document.querySelectorAll('.combo-pill');
 
   const heroShowcase = document.getElementById('hero-showcase');
   const heroClinician = document.getElementById('hero-sprite-clinician');
@@ -56,12 +55,6 @@
   function clearHeroTimers() {
     heroTimers.forEach((id) => clearTimeout(id));
     heroTimers = [];
-  }
-
-  function setComboStep(step) {
-    comboPills.forEach((pill) => {
-      pill.classList.toggle('active', Number(pill.dataset.step) <= step);
-    });
   }
 
   // Particle + Shockwave Canvas Engine for the Hadouken Intro
@@ -201,7 +194,6 @@
     hudChip2?.classList.remove('active', 'active-gold');
     calloutSub.textContent = 'CLINICAL PRACTICE · 8 YRS';
     calloutMain.textContent = 'DENTAL SURGEON';
-    setComboStep(1);
 
     if (!introRaf) {
       introRaf = requestAnimationFrame(renderIntroCanvas);
@@ -217,7 +209,6 @@
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
       hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
-      setComboStep(2);
       spawnBurst(window.innerWidth * 0.38, window.innerHeight * 0.5, 45, 0.9);
     }, 1700));
 
@@ -237,7 +228,6 @@
       hudChip2?.classList.add('active', 'active-gold');
       calloutSub.textContent = 'US HEALTHCARE IT · 7+ YRS';
       calloutMain.textContent = 'SENIOR BUSINESS ANALYST';
-      setComboStep(3);
       spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.52, 55, 0.85);
     }, 3300));
 
