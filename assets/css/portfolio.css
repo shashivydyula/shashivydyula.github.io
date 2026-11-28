@@ -1327,6 +1327,7 @@ body:not(.intro-active) .portfolio-shell {
 }
 
 .project-kaggle {
+  grid-column: 1 / -1;
   border-color: rgba(167, 139, 250, 0.55);
   background: linear-gradient(155deg, rgba(30, 22, 62, 0.86), rgba(10, 16, 34, 0.94));
   box-shadow: 0 16px 38px rgba(167, 139, 250, 0.12);
