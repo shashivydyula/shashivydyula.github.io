@@ -252,6 +252,70 @@ img {
   transform: translateY(-1px);
 }
 
+/* Dedicated Callout Band Above Arena */
+.callout-band {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 0 4px;
+  min-height: 78px;
+}
+
+.arcade-callout {
+  text-align: center;
+  pointer-events: none;
+  padding: 10px 26px;
+  border-radius: 16px;
+  background: rgba(5, 8, 18, 0.9);
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.hadouken-intro.phase-charge .arcade-callout,
+.hadouken-intro.phase-fire .arcade-callout,
+.hadouken-intro.phase-evolved .arcade-callout {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hadouken-intro.phase-evolved .arcade-callout {
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.callout-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.25vw, 0.86rem);
+  letter-spacing: 0.2em;
+  color: #67e8f9;
+  margin-bottom: 2px;
+}
+
+.hadouken-intro.phase-evolved .callout-sub {
+  color: var(--gold-bright);
+}
+
+.callout-main {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(34, 211, 238, 0.38);
+}
+
+.hadouken-intro.phase-evolved .callout-main {
+  text-shadow: 0 2px 16px rgba(245, 158, 11, 0.42);
+}
+
 /* Arena Center Stage */
 .arena-stage {
   position: relative;
@@ -261,6 +325,7 @@ img {
   align-items: center;
   justify-content: center;
   min-height: 0;
+  overflow: hidden;
 }
 
 .fighter {
@@ -272,7 +337,7 @@ img {
 }
 
 .fighter-img {
-  height: clamp(270px, 54vh, 520px);
+  height: clamp(190px, 42vh, 390px);
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.3));
@@ -326,10 +391,10 @@ img {
 }
 
 .fighter-plate {
-  margin-top: -12px;
+  margin-top: 10px;
   padding: 7px 16px;
   border-radius: 10px;
-  background: rgba(7, 11, 24, 0.88);
+  background: rgba(7, 11, 24, 0.92);
   border: 1px solid rgba(34, 211, 238, 0.42);
   text-align: center;
   backdrop-filter: blur(8px);
@@ -388,11 +453,11 @@ img {
   transition: transform 0.45s ease-out, opacity 0.4s ease-out;
 }
 
-/* Evolved Analyst Fighter */
+/* Senior Analyst Fighter */
 .fighter-analyst {
-  right: clamp(4%, 15vw, 22%);
+  left: 50%;
   opacity: 0;
-  transform: scale(0.76) translateY(28px);
+  transform: translateX(-50%) scale(0.84) translateY(22px);
   z-index: 7;
 }
 
@@ -407,57 +472,12 @@ img {
 
 .hadouken-intro.phase-evolved .fighter-analyst {
   opacity: 1;
-  transform: scale(1.04) translateY(0);
-  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-50%) scale(1) translateY(0);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hadouken-intro.phase-evolved .fighter-analyst .fighter-img {
   filter: drop-shadow(0 0 36px rgba(245, 158, 11, 0.42)) drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
-}
-
-/* Arcade Callout */
-.arcade-callout {
-  position: absolute;
-  z-index: 9;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.6) skewX(-10deg);
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hadouken-intro.phase-fire .arcade-callout,
-.hadouken-intro.phase-evolved .arcade-callout {
-  opacity: 1;
-  transform: scale(1) skewX(-10deg);
-}
-
-.hadouken-intro.phase-evolved .arcade-callout {
-  top: 12%;
-}
-
-.callout-sub {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 1.4vw, 0.92rem);
-  letter-spacing: 0.24em;
-  color: var(--cyan);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-.callout-main {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 5.8vw, 4.4rem);
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  line-height: 1.05;
-  background: linear-gradient(180deg, #ffffff 10%, #22d3ee 58%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 6px 22px rgba(34, 211, 238, 0.55));
 }
 
 /* Bottom Combo Footer */
@@ -1611,15 +1631,22 @@ body:not(.intro-active) .portfolio-shell {
   }
 
   .fighter-clinician {
-    left: 2%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
   }
 
-  .fighter-analyst {
-    right: 2%;
+  .hadouken-intro.phase-charge .fighter-clinician,
+  .hadouken-intro.phase-fire .fighter-clinician {
+    transform: translateX(-50%) scale(1);
+  }
+
+  .hadouken-intro.phase-explosion .fighter-clinician,
+  .hadouken-intro.phase-evolved .fighter-clinician {
+    transform: translateX(-50%) scale(0.88);
   }
 
   .fighter-img {
-    height: clamp(220px, 40vh, 340px);
+    height: clamp(170px, 34vh, 260px);
   }
 
   .hero-metrics,

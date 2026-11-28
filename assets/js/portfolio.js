@@ -198,8 +198,8 @@
     hudRoleLabel.textContent = 'ROLE: DENTAL SURGEON (8 YRS CLINICAL)';
     hudChip1?.classList.add('active');
     hudChip2?.classList.remove('active', 'active-gold');
-    calloutSub.textContent = 'CLINICAL PRACTICE TO HEALTHCARE IT';
-    calloutMain.textContent = 'HADOUKEN!';
+    calloutSub.textContent = 'CLINICAL PRACTICE · 8 YRS';
+    calloutMain.textContent = 'DENTAL SURGEON';
     setComboStep(1);
 
     if (!introRaf) {
@@ -216,6 +216,8 @@
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
       hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
+      calloutSub.textContent = 'CLINICAL TO HEALTHCARE IT';
+      calloutMain.textContent = 'HADOUKEN!';
       setComboStep(2);
       spawnBurst(window.innerWidth * 0.38, window.innerHeight * 0.5, 45, 0.9);
     }, 1700));
@@ -233,10 +235,10 @@
       hudRoleLabel.textContent = 'ROLE: SENIOR BUSINESS ANALYST (7+ YRS IT)';
       hudChip1?.classList.remove('active');
       hudChip2?.classList.add('active', 'active-gold');
-      calloutSub.textContent = 'TRANSFORMATION // DR. SHASHIKANTH';
-      calloutMain.textContent = 'BUSINESS ANALYST!';
+      calloutSub.textContent = 'US HEALTHCARE IT · 7+ YRS';
+      calloutMain.textContent = 'SENIOR BUSINESS ANALYST';
       setComboStep(3);
-      spawnBurst(window.innerWidth * 0.72, window.innerHeight * 0.48, 55, 0.85);
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.52, 55, 0.85);
     }, 3300));
 
     // Phase 5: Reveal Full Portfolio
