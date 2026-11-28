@@ -15,6 +15,7 @@
 
   const heroShowcase = document.getElementById('hero-showcase');
   const heroClinician = document.getElementById('hero-sprite-clinician');
+  const heroClinicianThrow = document.getElementById('hero-sprite-throw');
   const heroAnalyst = document.getElementById('hero-sprite-analyst');
   const heroLvlBadge = document.getElementById('showcase-lvl');
   const heroStatsRows = document.querySelectorAll('#showcase-stats .stat-row');
@@ -284,12 +285,14 @@
   // Hero Interactive Role Toggle + Slow Hadouken Transformation
   function setHeroForm(form) {
     const isClinician = form === 'clinician';
-    heroClinician.classList.toggle('active', isClinician);
-    heroAnalyst.classList.toggle('active', !isClinician);
+    const isThrow = form === 'throw';
+    heroClinician?.classList.toggle('active', isClinician);
+    heroClinicianThrow?.classList.toggle('active', isThrow);
+    heroAnalyst?.classList.toggle('active', !isClinician && !isThrow);
     if (heroLvlBadge) {
-      heroLvlBadge.textContent = isClinician ? '8 YRS CLINICAL (BDS)' : '7+ YRS HEALTHCARE IT';
+      heroLvlBadge.textContent = (isClinician || isThrow) ? '8 YRS CLINICAL (BDS)' : '7+ YRS HEALTHCARE IT';
     }
-    const skills = isClinician ? ROLE_SKILLS.clinician : ROLE_SKILLS.analyst;
+    const skills = (isClinician || isThrow) ? ROLE_SKILLS.clinician : ROLE_SKILLS.analyst;
     heroStatsRows.forEach((row, idx) => {
       const item = skills[idx];
       if (!item) return;
@@ -301,7 +304,8 @@
       if (numEl) numEl.textContent = String(item.val);
     });
     formSwitchBtns.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.form === form);
+      const activeTarget = isThrow ? 'clinician' : form;
+      btn.classList.toggle('active', btn.dataset.form === activeTarget);
     });
   }
 
@@ -313,16 +317,17 @@
     void heroShowcase.offsetWidth;
 
     heroTimers.push(setTimeout(() => {
+      setHeroForm('throw');
       heroShowcase.classList.add('is-blasting');
     }, 1250));
 
     heroTimers.push(setTimeout(() => {
       setHeroForm('analyst');
-    }, 1950));
+    }, 2150));
 
     heroTimers.push(setTimeout(() => {
       heroShowcase.classList.remove('is-blasting');
-    }, 2750));
+    }, 2950));
   }
 
   skipBtn?.addEventListener('click', finishIntro);

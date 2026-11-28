@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261129-4" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261129-5" />
 </head>
 <body class="intro-active">
   <!-- Full-Screen Hadouken Transformation Intro -->
@@ -52,18 +52,22 @@
 
     <!-- Arena Combat / Transformation Stage -->
     <div class="arena-stage" id="arena-stage">
-      <!-- Fighter 1: Clinician -->
+      <!-- Fighter 1: Clinician (Charge Pose -> Ryu Release Throw Pose) -->
       <div class="fighter fighter-clinician" id="fighter-clinician">
         <div class="charge-orb" id="charge-orb" aria-hidden="true"></div>
-        <img src="images/clinician-hadouken.png" alt="Dr. Shashikanth in Clinician Hadouken charging stance" class="fighter-img" />
+        <div class="fighter-sprite-stack">
+          <img src="images/clinician-hadouken.png" alt="Dr. Shashikanth charging Hadouken as a Dental Surgeon" class="fighter-img sprite-charge" />
+          <img src="images/clinician-throw.png" alt="Dr. Shashikanth throwing Hadouken with outstretched hands" class="fighter-img sprite-throw" />
+        </div>
         <div class="fighter-plate plate-clinician">
           <span class="plate-kicker">2011 &ndash; 2019 // CLINICAL PRACTICE</span>
           <strong>Dental Surgeon (BDS)</strong>
         </div>
       </div>
 
-      <!-- Hadouken Plasma Explosion VFX -->
+      <!-- Hadouken Plasma Explosion VFX + Callout Right Over Top of Graphic -->
       <div class="hadouken-wave" id="hadouken-wave" aria-hidden="true">
+        <div class="wave-callout">HADOUKEN!</div>
         <img src="images/hadouken-explosion.jpg" alt="" class="wave-img" />
       </div>
 
@@ -193,7 +197,8 @@
 
             <div class="showcase-visual" id="showcase-visual">
               <div class="showcase-halo" aria-hidden="true"></div>
-              <img src="images/clinician-hadouken.png" alt="Clinician form" class="showcase-sprite sprite-clinician" id="hero-sprite-clinician" />
+              <img src="images/clinician-hadouken.png" alt="Dental Surgeon charging stance" class="showcase-sprite sprite-clinician" id="hero-sprite-clinician" />
+              <img src="images/clinician-throw.png" alt="Dental Surgeon throwing Hadouken" class="showcase-sprite sprite-clinician-throw" id="hero-sprite-throw" />
               <img src="images/hadouken-explosion.jpg" alt="" class="showcase-blast" id="hero-sprite-blast" aria-hidden="true" />
               <img src="images/analyst-evolved.png" alt="Senior Business Analyst form" class="showcase-sprite sprite-analyst active" id="hero-sprite-analyst" />
             </div>
@@ -604,6 +609,6 @@
     </footer>
   </div>
 
-  <script src="assets/js/portfolio.js?v=20261129-4"></script>
+  <script src="assets/js/portfolio.js?v=20261129-5"></script>
 </body>
 </html>
