@@ -829,6 +829,10 @@ body:not(.intro-active) .portfolio-shell {
   margin-bottom: 10px;
 }
 
+.showcase-header-end {
+  justify-content: flex-end;
+}
+
 .showcase-mode {
   color: var(--cyan);
 }

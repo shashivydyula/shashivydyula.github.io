@@ -16,7 +16,6 @@
   const heroShowcase = document.getElementById('hero-showcase');
   const heroClinician = document.getElementById('hero-sprite-clinician');
   const heroAnalyst = document.getElementById('hero-sprite-analyst');
-  const heroModeBadge = document.getElementById('showcase-mode-badge');
   const heroLvlBadge = document.getElementById('showcase-lvl');
   const heroStatsRows = document.querySelectorAll('#showcase-stats .stat-row');
   const heroTransformBtn = document.getElementById('hero-transform-btn');
@@ -24,10 +23,10 @@
 
   const ROLE_SKILLS = {
     clinician: [
-      { label: 'Clinical Diagnostics & Treatment Plan', val: 98 },
-      { label: 'Restorative & Prosthetic Procedures', val: 96 },
-      { label: 'Clinical Documentation & Authorisations', val: 95 },
-      { label: 'Patient Care & Staff Supervision', val: 94 }
+      { label: 'Diagnostics & Treatment Planning', val: 98 },
+      { label: 'Restorative & Prosthetic Dentistry', val: 96 },
+      { label: 'Clinical Docs & Authorisations', val: 95 },
+      { label: 'Specialist Referrals & Supervision', val: 94 }
     ],
     analyst: [
       { label: 'Medicaid COB & Payment Integrity', val: 99 },
@@ -195,7 +194,7 @@
     document.body.classList.add('intro-active');
     introEl.classList.remove('is-hidden', 'phase-charge', 'phase-fire', 'phase-explosion', 'phase-evolved', 'shake-impact');
 
-    hudStageBadge.textContent = 'FORM 1 // DENTAL SURGEON';
+    hudStageBadge.textContent = 'DENTAL SURGEON';
     hudRoleLabel.textContent = 'ROLE: DENTAL SURGEON (8 YRS CLINICAL)';
     hudChip1?.classList.add('active');
     hudChip2?.classList.remove('active', 'active-gold');
@@ -230,7 +229,7 @@
     // Phase 4: Senior Business Analyst Role
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-evolved');
-      hudStageBadge.textContent = 'FORM 2 // SENIOR BUSINESS ANALYST';
+      hudStageBadge.textContent = 'SENIOR BUSINESS ANALYST';
       hudRoleLabel.textContent = 'ROLE: SENIOR BUSINESS ANALYST (7+ YRS IT)';
       hudChip1?.classList.remove('active');
       hudChip2?.classList.add('active', 'active-gold');
@@ -285,9 +284,8 @@
     const isClinician = form === 'clinician';
     heroClinician.classList.toggle('active', isClinician);
     heroAnalyst.classList.toggle('active', !isClinician);
-    heroModeBadge.textContent = isClinician ? 'FORM 1 // DENTAL SURGEON' : 'FORM 2 // SENIOR BUSINESS ANALYST';
     if (heroLvlBadge) {
-      heroLvlBadge.textContent = isClinician ? '8 YRS CLINICAL' : '7+ YRS HEALTHCARE IT';
+      heroLvlBadge.textContent = isClinician ? '8 YRS CLINICAL (BDS)' : '7+ YRS HEALTHCARE IT';
     }
     const skills = isClinician ? ROLE_SKILLS.clinician : ROLE_SKILLS.analyst;
     heroStatsRows.forEach((row, idx) => {
