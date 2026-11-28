@@ -217,8 +217,6 @@
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
       hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
-      calloutSub.textContent = 'CLINICAL TO HEALTHCARE IT';
-      calloutMain.textContent = 'HADOUKEN!';
       setComboStep(2);
       spawnBurst(window.innerWidth * 0.38, window.innerHeight * 0.5, 45, 0.9);
     }, 1700));
@@ -231,6 +229,7 @@
 
     // Phase 4: Senior Business Analyst Role
     timers.push(setTimeout(() => {
+      introEl.classList.remove('phase-fire');
       introEl.classList.add('phase-evolved');
       hudStageBadge.textContent = 'SENIOR BUSINESS ANALYST';
       hudRoleLabel.textContent = 'ROLE: SENIOR BUSINESS ANALYST (7+ YRS IT)';
@@ -245,7 +244,7 @@
     // Phase 5: Reveal Full Portfolio
     timers.push(setTimeout(() => {
       finishIntro();
-    }, 5800));
+    }, 6200));
   }
 
   // Ambient Background Particles for Portfolio

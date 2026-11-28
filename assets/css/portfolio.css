@@ -277,15 +277,16 @@ img {
   transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 
-.hadouken-intro.phase-charge .arcade-callout,
+.hadouken-intro.phase-charge:not(.phase-fire):not(.phase-evolved) .arcade-callout,
 .hadouken-intro.phase-evolved .arcade-callout {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-.hadouken-intro.phase-fire .arcade-callout {
+.hadouken-intro.phase-fire:not(.phase-evolved) .arcade-callout {
   opacity: 0;
   transform: translateY(-6px) scale(0.96);
+  transition: opacity 0.12s ease, transform 0.18s ease;
 }
 
 .hadouken-intro.phase-evolved .arcade-callout {
