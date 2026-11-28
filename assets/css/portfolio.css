@@ -342,7 +342,7 @@ img {
 }
 
 .fighter-img {
-  height: clamp(190px, 42vh, 390px);
+  height: clamp(210px, 46vh, 430px);
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.3));
@@ -357,7 +357,7 @@ img {
 
 .fighter-sprite-stack {
   position: relative;
-  height: clamp(190px, 42vh, 390px);
+  height: clamp(210px, 46vh, 430px);
   display: flex;
   align-items: center;
   justify-content: center;
