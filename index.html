@@ -1,346 +1,500 @@
-<html>
-	<head>
-		<title>Dr. Shashikanth Vydyula's Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Shashikanth Vydyula | Clinician → Business & Data Analyst</title>
+  <meta name="description" content="Portfolio of Dr. Shashikanth Vydyula — Dentist with ~10 years of clinical experience transformed into a Healthcare Business & Data Analyst." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+</head>
+<body class="intro-active">
+  <!-- Full-Screen Hadouken Transformation Intro -->
+  <section id="hadouken-intro" class="hadouken-intro" aria-label="Clinician to Business Analyst Hadouken transformation animation">
+    <canvas id="intro-canvas" class="intro-canvas" aria-hidden="true"></canvas>
+    <div class="arena-grid" aria-hidden="true"></div>
+    <div class="flash-overlay" id="flash-overlay" aria-hidden="true"></div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+    <!-- Arcade HUD Top Bar -->
+    <div class="hud-bar">
+      <div class="hud-player">
+        <div class="hud-tag">P1 // DR. SHASHIKANTH</div>
+        <div class="hud-meter-wrap">
+          <div class="hud-meter-fill" id="hud-meter-fill"></div>
+        </div>
+        <div class="hud-role-label" id="hud-role-label">CLASS: CLINICIAN (10 YRS DDS)</div>
+      </div>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="logo">
-							<span class="icon fa-gem"></span>
-						</div>
-						<div class="content">
-							<div class="inner">
-								<h1>Dr. Shashikanth's Portfolio</h1>
-								<p>Showcase of my Projects</p>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								
-								<li><a href="#intro">Intro</a></li>
-								<li><a href="#work">Work</a></li>
-								<li><a href="#contact">Contact</a></li>
-								
-								<ul>
+      <div class="hud-center">
+        <span class="hud-stage-badge" id="hud-stage-badge">STAGE 01 // POWER CHARGE</span>
+      </div>
 
-									
-									
+      <div class="hud-controls">
+        <button type="button" id="skip-intro-btn" class="hud-skip-btn">
+          <span>Skip Intro</span>
+          <i class="fas fa-forward"></i>
+        </button>
+      </div>
+    </div>
 
-								<!--<li><a href="#elements">Elements</a></li>-->
-							</ul>
-						</nav>
-						
-					</header>
+    <!-- Arena Combat / Transformation Stage -->
+    <div class="arena-stage" id="arena-stage">
+      <!-- Fighter 1: Clinician -->
+      <div class="fighter fighter-clinician" id="fighter-clinician">
+        <div class="charge-orb" id="charge-orb" aria-hidden="true"></div>
+        <img src="images/clinician-hadouken.png" alt="Dr. Shashikanth in Clinician Hadouken charging stance" class="fighter-img" />
+        <div class="fighter-plate plate-clinician">
+          <span class="plate-kicker">ORIGIN FORM</span>
+          <strong>Clinician &middot; Dentist</strong>
+        </div>
+      </div>
 
-				<!-- Main -->
-					<div id="main">
+      <!-- Hadouken Plasma Explosion VFX -->
+      <div class="hadouken-wave" id="hadouken-wave" aria-hidden="true">
+        <img src="images/hadouken-explosion.jpg" alt="" class="wave-img" />
+      </div>
 
-						<!-- Intro -->
-							<article id="intro">
-								<h2 class="major">Intro</h2>
-								<span class="image main"><img src="https://iili.io/H1IgQ6v.jpg" 
-									alt="" /></span>
-								<p>Hi! I am Dr. Shashikanth. I am a Dentist with nearly 10 years of clinical experience. To explore more career
-									opportunities, I switced my career towards non-clinical role. My first non-clinical job was Clinical Content Analyst at Cotiviti.
-									Currently am working as Business Analyst at Tech Mahindra.</p>
-									<p>I have completed my <a href="https://www.credly.com/badges/e7acf06d-3f97-4112-bab2-d18ba125990c/linked_in_profile">Google Data Analytics Professional Certification</a> on November 18, 2022.</p><br>
-									<p>I am currently looking for a job as a Business/Data Analyst and my dream is to become a Data Scientist.</p>
-									By the way, check out my <a href="#work">work</a>
-								
-							</article>
+      <!-- Arcade Callout Banner -->
+      <div class="arcade-callout" id="arcade-callout" aria-live="polite">
+        <span class="callout-sub" id="callout-sub">CAREER TRANSFORMATION</span>
+        <span class="callout-main" id="callout-main">HADOUKEN!</span>
+      </div>
 
-						<!-- Work -->
-							<article id="work">
-								<h2 class="major">Work</h2>
-								<span class="image main"><img src="https://iili.io/H1TC6Ol.jpg" alt="" /></span>
-								<p>Check out my Data Analytics work on:.</p>
-								<p> <a href = "https://www.kaggle.com/drshashikanthvydyula/code">Kaggle</a></p>
-								<p><a href= "https://github.com/shashivydyula?tab=repositories">GitHub</a></p>
-								<p>All my projects are based on R and Google BigQuery.</p>
-							</article>
+      <!-- Fighter 2: Business Analyst -->
+      <div class="fighter fighter-analyst" id="fighter-analyst">
+        <div class="evolved-aura" aria-hidden="true"></div>
+        <img src="images/analyst-evolved.png" alt="Dr. Shashikanth transformed into Business & Data Analyst" class="fighter-img" />
+        <div class="fighter-plate plate-analyst">
+          <span class="plate-kicker">EVOLVED FORM</span>
+          <strong>Business &amp; Data Analyst</strong>
+        </div>
+      </div>
+    </div>
 
-								
+    <!-- Bottom Prompt -->
+    <div class="hud-footer">
+      <div class="combo-chain" id="combo-chain">
+        <span class="combo-pill active" data-step="1">01. Clinical Mastery</span>
+        <span class="combo-arrow">&rarr;</span>
+        <span class="combo-pill" data-step="2">02. Hadouken Shift</span>
+        <span class="combo-arrow">&rarr;</span>
+        <span class="combo-pill" data-step="3">03. Business &amp; Data Analytics</span>
+      </div>
+    </div>
+  </section>
 
-						<!-- Contact -->
-							<article id="contact">
-								<p>Please send me a mail/message to: dr.vskanth@gmail.com</p>
-								<p> I will respond to your message at the earliest.</p>
-								<p>Or you can send me a message at Linkedin 👇</p>
-								</article>
-								<ul class="icons">
-									<li><a href="https://www.linkedin.com/in/shashivydyula/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-									
-								</ul>
-							</article>
+  <!-- Main Portfolio Shell -->
+  <div id="portfolio-shell" class="portfolio-shell">
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-						<!-- Elements -->
-							<article id="elements">
-								<h2 class="major">Elements</h2>
+    <!-- Sticky Glass Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <img src="images/1595108206531.jfif" alt="Dr. Shashikanth Vydyula" class="brand-avatar" />
+          <div class="brand-text">
+            <span class="brand-name">Dr. Shashikanth Vydyula</span>
+            <span class="brand-sub">Clinician &rarr; Business &amp; Data Analyst</span>
+          </div>
+        </a>
 
-								<section>
-									<h3 class="major">Text</h3>
-									<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-									This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-									This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-									<hr />
-									<h2>Heading Level 2</h2>
-									<h3>Heading Level 3</h3>
-									<h4>Heading Level 4</h4>
-									<h5>Heading Level 5</h5>
-									<h6>Heading Level 6</h6>
-									<hr />
-									<h4>Blockquote</h4>
-									<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-									<h4>Preformatted</h4>
-									<pre><code>i = 0;
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#evolution">Evolution</a>
+          <a href="#loadout">Tech Loadout</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
-}
+        <div class="header-actions">
+          <button type="button" id="replay-intro-btn" class="btn-hadouken-sm" title="Replay the Hadouken Transformation">
+            <i class="fas fa-bolt"></i>
+            <span>Hadouken Intro</span>
+          </button>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
 
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-								</section>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <a href="#evolution">Evolution</a>
+        <a href="#loadout">Tech Loadout</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button type="button" id="replay-intro-mobile" class="btn-hadouken-sm">
+          <i class="fas fa-bolt"></i> Replay Hadouken Intro
+        </button>
+      </div>
+    </header>
 
-								<section>
-									<h3 class="major">Lists</h3>
+    <main id="top">
+      <!-- Hero Split Stage -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-pill">
+              <span class="pulse-dot"></span>
+              <span>CLINICIAN TURNED BUSINESS &amp; DATA ANALYST</span>
+            </div>
 
-									<h4>Unordered</h4>
-									<ul>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
+            <h1 class="hero-title">
+              From <span class="text-teal">Chairside Diagnostics</span> to
+              <span class="text-gold">Data-Driven Strategy</span>.
+            </h1>
 
-									<h4>Alternate</h4>
-									<ul class="alt">
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
+            <p class="hero-lead">
+              Hi, I&rsquo;m <strong>Dr. Shashikanth Vydyula</strong> &mdash; a Dentist with nearly <strong>10 years of clinical experience</strong> who powered up into healthcare analytics and business strategy. From decoding patient cases to decoding US healthcare claims and enterprise workflows, I bridge clinical depth with analytical precision.
+            </p>
 
-									<h4>Ordered</h4>
-									<ol>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis viverra.</li>
-										<li>Felis enim feugiat.</li>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis lorem.</li>
-										<li>Felis enim et feugiat.</li>
-									</ol>
-									<h4>Icons</h4>
-									<ul class="icons">
-										<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-										<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-										<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-										<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-									</ul>
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn-primary">
+                <span>Explore My Work</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <button type="button" id="hero-transform-btn" class="btn-secondary">
+                <i class="fas fa-fire"></i>
+                <span id="hero-transform-label">Trigger Transformation</span>
+              </button>
+              <a href="#contact" class="btn-ghost">
+                <span>Get in Touch</span>
+              </a>
+            </div>
 
-									<h4>Actions</h4>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-								</section>
+            <div class="hero-metrics">
+              <div class="metric-chip">
+                <span class="metric-val">~10 Yrs</span>
+                <span class="metric-key">Clinical Experience</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">Cotiviti</span>
+                <span class="metric-key">Clinical Content Analyst</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">Tech Mahindra</span>
+                <span class="metric-key">Business Analyst</span>
+              </div>
+            </div>
+          </div>
 
-								<section>
-									<h3 class="major">Table</h3>
-									<h4>Default</h4>
-									<div class="table-wrapper">
-										<table>
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
+          <!-- Interactive Hero Fighter Showcase Card -->
+          <div class="hero-showcase" id="hero-showcase">
+            <div class="showcase-header">
+              <span class="showcase-mode" id="showcase-mode-badge">FORM II // BUSINESS ANALYST</span>
+              <span class="showcase-lvl">LVL 99</span>
+            </div>
 
-									<h4>Alternate</h4>
-									<div class="table-wrapper">
-										<table class="alt">
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
-								</section>
+            <div class="showcase-visual" id="showcase-visual">
+              <div class="showcase-halo" aria-hidden="true"></div>
+              <img src="images/clinician-hadouken.png" alt="Clinician form" class="showcase-sprite sprite-clinician" id="hero-sprite-clinician" />
+              <img src="images/hadouken-explosion.jpg" alt="" class="showcase-blast" id="hero-sprite-blast" aria-hidden="true" />
+              <img src="images/analyst-evolved.png" alt="Business & Data Analyst form" class="showcase-sprite sprite-analyst active" id="hero-sprite-analyst" />
+            </div>
 
-								<section>
-									<h3 class="major">Buttons</h3>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Primary</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button">Default</a></li>
-										<li><a href="#" class="button small">Small</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-										<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-									</ul>
-									<ul class="actions">
-										<li><span class="button primary disabled">Disabled</span></li>
-										<li><span class="button disabled">Disabled</span></li>
-									</ul>
-								</section>
+            <div class="showcase-stats">
+              <div class="stat-row">
+                <span>Clinical &amp; Healthcare Domain</span>
+                <div class="stat-track"><div class="stat-bar" style="--w: 98%;"></div></div>
+                <span class="stat-num">98</span>
+              </div>
+              <div class="stat-row">
+                <span>Business Analysis &amp; Strategy</span>
+                <div class="stat-track"><div class="stat-bar bar-gold" style="--w: 94%;"></div></div>
+                <span class="stat-num">94</span>
+              </div>
+              <div class="stat-row">
+                <span>BigQuery &middot; SQL &middot; R Analytics</span>
+                <div class="stat-track"><div class="stat-bar" style="--w: 90%;"></div></div>
+                <span class="stat-num">90</span>
+              </div>
+            </div>
 
-								<section>
-									<h3 class="major">Form</h3>
-									<form method="post" action="#">
-										<div class="fields">
-											<div class="field half">
-												<label for="demo-name">Name</label>
-												<input type="text" name="demo-name" id="demo-name" value="" placeholder="Jane Doe" />
-											</div>
-											<div class="field half">
-												<label for="demo-email">Email</label>
-												<input type="email" name="demo-email" id="demo-email" value="" placeholder="jane@untitled.tld" />
-											</div>
-											<div class="field">
-												<label for="demo-category">Category</label>
-												<select name="demo-category" id="demo-category">
-													<option value="">-</option>
-													<option value="1">Manufacturing</option>
-													<option value="1">Shipping</option>
-													<option value="1">Administration</option>
-													<option value="1">Human Resources</option>
-												</select>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-												<label for="demo-priority-low">Low</label>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-high" name="demo-priority">
-												<label for="demo-priority-high">High</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-copy" name="demo-copy">
-												<label for="demo-copy">Email me a copy</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-human" name="demo-human" checked>
-												<label for="demo-human">Not a robot</label>
-											</div>
-											<div class="field">
-												<label for="demo-message">Message</label>
-												<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><input type="submit" value="Send Message" class="primary" /></li>
-											<li><input type="reset" value="Reset" /></li>
-										</ul>
-									</form>
-								</section>
+            <div class="showcase-footer">
+              <button type="button" class="form-switch-btn" data-form="clinician">Clinician Form</button>
+              <button type="button" class="form-switch-btn active" data-form="analyst">Analyst Form</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-							</article>
+      <!-- Career Evolution Bento Timeline -->
+      <section id="evolution" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">STAGE PROGRESSION</span>
+            <h2>The Career Transformation Arc</h2>
+            <p>How a decade of hands-on clinical practice evolved into US healthcare content analytics, business analysis, and data science.</p>
+          </div>
 
-					</div>
+          <div class="evolution-grid">
+            <article class="evo-card" data-stage="01">
+              <div class="evo-top">
+                <span class="evo-num">01</span>
+                <span class="evo-badge badge-teal">Origin</span>
+              </div>
+              <h3>Dental Clinician</h3>
+              <p class="evo-org">~10 Years Clinical Practice</p>
+              <p class="evo-desc">
+                Built deep clinical intuition, patient communication, root-cause diagnostics, and rigorous medical documentation over nearly a decade in dentistry.
+              </p>
+              <ul class="evo-tags">
+                <li>Clinical Diagnostics</li>
+                <li>Patient Care</li>
+                <li>Medical Terminology</li>
+              </ul>
+            </article>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; Dr. Shashikanth Vydyula</p>
-					</footer>
+            <article class="evo-card evo-card-spark" data-stage="02">
+              <div class="evo-top">
+                <span class="evo-num">02</span>
+                <span class="evo-badge badge-cyan">Hadouken Pivot</span>
+              </div>
+              <h3>Clinical Content Analyst</h3>
+              <p class="evo-org">Cotiviti</p>
+              <p class="evo-desc">
+                Made the leap from clinical practice into healthcare analytics &mdash; applying medical judgment to clinical content, claim accuracy, and healthcare payer logic.
+              </p>
+              <ul class="evo-tags">
+                <li>US Healthcare Claims</li>
+                <li>Clinical Content</li>
+                <li>Audit Logic</li>
+              </ul>
+            </article>
 
-			</div>
+            <article class="evo-card" data-stage="03">
+              <div class="evo-top">
+                <span class="evo-num">03</span>
+                <span class="evo-badge badge-gold">Evolved Form</span>
+              </div>
+              <h3>Business Analyst</h3>
+              <p class="evo-org">Tech Mahindra &middot; Hyderabad</p>
+              <p class="evo-desc">
+                Bridging business stakeholders, healthcare domain requirements, and technical delivery &mdash; translating messy domain problems into structured analytical solutions.
+              </p>
+              <ul class="evo-tags">
+                <li>Requirements &amp; BRDs</li>
+                <li>Stakeholder Strategy</li>
+                <li>Process Analysis</li>
+              </ul>
+            </article>
 
-		<!-- BG -->
-			<div id="bg"></div>
+            <article class="evo-card evo-card-quest" data-stage="04">
+              <div class="evo-top">
+                <span class="evo-num">04</span>
+                <span class="evo-badge badge-violet">Next Quest</span>
+              </div>
+              <h3>Data Science &amp; Analytics</h3>
+              <p class="evo-org">Google Certified &middot; Nov 18, 2022</p>
+              <p class="evo-desc">
+                Earned the Google Data Analytics Professional Certificate and continuously building with R, Google BigQuery, and healthcare data tooling toward Data Science.
+              </p>
+              <a href="https://www.credly.com/badges/e7acf06d-3f97-4112-bab2-d18ba125990c/linked_in_profile" target="_blank" rel="noopener noreferrer" class="credly-link">
+                <i class="fas fa-certificate"></i>
+                <span>Verify Credly Badge</span>
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+      <!-- Tech & Domain Loadout -->
+      <section id="loadout" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">SKILL INVENTORY</span>
+            <h2>Domain &amp; Technical Loadout</h2>
+            <p>A hybrid toolkit combining clinical healthcare fluency with modern data analytics and business strategy.</p>
+          </div>
 
-	</body>
+          <div class="bento-loadout">
+            <div class="loadout-card loadout-wide">
+              <div class="loadout-icon icon-cyan"><i class="fas fa-database"></i></div>
+              <h3>Data Analytics &amp; Querying</h3>
+              <p>Cleaning, joining, and analyzing large datasets to surface clear trends and actionable business decisions.</p>
+              <div class="skill-chips">
+                <span>Google BigQuery</span>
+                <span>SQL</span>
+                <span>R Programming</span>
+                <span>Data Visualization</span>
+                <span>Exploratory Analysis</span>
+              </div>
+            </div>
+
+            <div class="loadout-card">
+              <div class="loadout-icon icon-teal"><i class="fas fa-heartbeat"></i></div>
+              <h3>US Healthcare Domain</h3>
+              <p>Hands-on familiarity with clinical workflows, claim adjustments, and payer-side healthcare content.</p>
+              <div class="skill-chips">
+                <span>CARC / Claim Codes</span>
+                <span>Clinical Review</span>
+                <span>Healthcare Workflows</span>
+              </div>
+            </div>
+
+            <div class="loadout-card">
+              <div class="loadout-icon icon-gold"><i class="fas fa-chess-knight"></i></div>
+              <h3>Business Analysis &amp; Writing</h3>
+              <p>Translating ambiguous domain challenges into crisp documentation, user stories, and stakeholder-ready insights.</p>
+              <div class="skill-chips">
+                <span>Business Requirements</span>
+                <span>Content Writing</span>
+                <span>Stakeholder Alignment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Showcase -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">BOSS BATTLES &amp; BUILDS</span>
+            <h2>Featured Projects &amp; Code</h2>
+            <p>Real repositories, healthcare reference tools, BigQuery SQL studies, and R analytics notebooks.</p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card project-featured">
+              <div class="project-meta">
+                <span class="project-lang lang-ts">TypeScript</span>
+                <span class="project-tag">Healthcare Reference</span>
+              </div>
+              <h3>US Healthcare Code Reference (CARC)</h3>
+              <p>
+                A modern reference platform for US Healthcare Claim Adjustment Reason Codes (CARC), featuring educational guidance, fast search, and structured claim scenarios.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/shashivydyula/us-healthcare-code-reference" target="_blank" rel="noopener noreferrer" class="project-btn">
+                  <i class="fab fa-github"></i>
+                  <span>View Repository</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta">
+                <span class="project-lang lang-sql">BigQuery &middot; SQL</span>
+                <span class="project-tag">Cloud Analytics</span>
+              </div>
+              <h3>Google BigQuery Projects</h3>
+              <p>
+                Analytical SQL case studies and cloud warehouse queries built on Google BigQuery to explore multi-table datasets and metrics.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/shashivydyula/Google_BigQuery" target="_blank" rel="noopener noreferrer" class="project-btn">
+                  <i class="fab fa-github"></i>
+                  <span>View Repository</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta">
+                <span class="project-lang lang-r">R Language</span>
+                <span class="project-tag">Data Science</span>
+              </div>
+              <h3>R Data Analytics Repository</h3>
+              <p>
+                Data wrangling, statistical exploration, and visualization scripts created in R as part of my analytics and data science journey.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/shashivydyula/R-Github" target="_blank" rel="noopener noreferrer" class="project-btn">
+                  <i class="fab fa-github"></i>
+                  <span>View Repository</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta">
+                <span class="project-lang lang-kaggle">Kaggle</span>
+                <span class="project-tag">Notebooks</span>
+              </div>
+              <h3>Kaggle Analytics Notebooks</h3>
+              <p>
+                Public exploratory data analysis notebooks and R case studies published on Kaggle showcasing structured storytelling with data.
+              </p>
+              <div class="project-links">
+                <a href="https://www.kaggle.com/drshashikanthvydyula/code" target="_blank" rel="noopener noreferrer" class="project-btn">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Explore Kaggle</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Arena -->
+      <section id="contact" class="section section-contact">
+        <div class="container">
+          <div class="contact-panel">
+            <div class="contact-info">
+              <span class="section-kicker">CHALLENGER APPROACHING</span>
+              <h2>Let&rsquo;s Connect &amp; Collaborate</h2>
+              <p>
+                Open to impactful roles in <strong>Business Analysis</strong>, <strong>Healthcare Data Analytics</strong>, and <strong>Data Science</strong>. Drop a message anytime &mdash; I&rsquo;ll respond at the earliest.
+              </p>
+
+              <div class="contact-actions">
+                <a href="mailto:dr.vskanth@gmail.com" class="btn-primary">
+                  <i class="fas fa-envelope"></i>
+                  <span>dr.vskanth@gmail.com</span>
+                </a>
+                <button type="button" id="copy-email-btn" class="btn-secondary" data-email="dr.vskanth@gmail.com">
+                  <i class="far fa-copy"></i>
+                  <span>Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://www.linkedin.com/in/shashivydyula/" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <i class="fab fa-linkedin"></i>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <span>/in/shashivydyula</span>
+                </div>
+              </a>
+              <a href="https://github.com/shashivydyula?tab=repositories" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <i class="fab fa-github"></i>
+                <div>
+                  <strong>GitHub</strong>
+                  <span>@shashivydyula</span>
+                </div>
+              </a>
+              <a href="https://www.kaggle.com/drshashikanthvydyula/code" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <i class="fab fa-kaggle"></i>
+                <div>
+                  <strong>Kaggle</strong>
+                  <span>Code &amp; Notebooks</span>
+                </div>
+              </a>
+              <a href="https://www.credly.com/badges/e7acf06d-3f97-4112-bab2-d18ba125990c/linked_in_profile" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <i class="fas fa-award"></i>
+                <div>
+                  <strong>Credly</strong>
+                  <span>Google Data Analytics</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; Dr. Shashikanth Vydyula &middot; Hyderabad, India</p>
+        <p class="footer-note">Built with Hadouken energy &bull; Clinician &rarr; Business &amp; Data Analyst</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
 </html>
