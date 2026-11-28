@@ -68,6 +68,8 @@ img {
 .hadouken-intro {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 1000;
   background: radial-gradient(circle at 50% 55%, #0b1630 0%, #04060e 72%);
   display: flex;
@@ -357,6 +359,7 @@ img {
 
 .fighter-sprite-stack {
   position: relative;
+  width: min(72vw, 560px);
   height: clamp(210px, 46vh, 430px);
   display: flex;
   align-items: center;
@@ -364,6 +367,9 @@ img {
 }
 
 .fighter-sprite-stack .fighter-img {
+  height: 100%;
+  max-width: 100%;
+  width: auto;
   transition: opacity 0.14s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1670,6 +1676,10 @@ body:not(.intro-active) .portfolio-shell {
 }
 
 @media (max-width: 760px) {
+  .hadouken-intro {
+    padding: 14px 14px 18px;
+  }
+
   .site-nav,
   .header-actions .btn-hadouken-sm {
     display: none;
@@ -1680,32 +1690,129 @@ body:not(.intro-active) .portfolio-shell {
     place-items: center;
   }
 
+  .brand-sub {
+    font-size: 0.64rem;
+  }
+
   .hud-bar {
     grid-template-columns: 1fr auto;
+    gap: 10px;
   }
 
   .hud-center {
     display: none;
   }
 
-  .fighter-clinician {
-    left: 50%;
-    transform: translateX(-50%) scale(0.95);
+  .hud-role-chip {
+    font-size: 0.65rem;
+    padding: 4px 8px;
   }
 
-  .hadouken-intro.phase-charge .fighter-clinician,
-  .hadouken-intro.phase-fire .fighter-clinician {
+  .hud-role-label {
+    font-size: 0.72rem;
+  }
+
+  .hud-skip-btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  .callout-band {
+    min-height: 62px;
+    padding: 2px 0;
+  }
+
+  .arcade-callout {
+    padding: 8px 16px;
+    max-width: 92vw;
+  }
+
+  .callout-sub {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+
+  .callout-main {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+  }
+
+  .fighter-clinician {
+    left: 50%;
+    transform: translateX(-50%) scale(0.94);
+  }
+
+  .hadouken-intro.phase-charge .fighter-clinician {
+    left: 50%;
     transform: translateX(-50%) scale(1);
+  }
+
+  .hadouken-intro.phase-fire .fighter-clinician {
+    left: -2%;
+    transform: translateX(0) scale(0.94);
+  }
+
+  .hadouken-intro.phase-fire .fighter-sprite-stack .sprite-throw {
+    transform: translateX(0) scale(1);
   }
 
   .hadouken-intro.phase-explosion .fighter-clinician,
   .hadouken-intro.phase-evolved .fighter-clinician {
-    transform: translateX(-50%) scale(0.88);
+    left: -6%;
+    transform: translateX(0) scale(0.84);
   }
 
   .fighter-img,
   .fighter-sprite-stack {
-    height: clamp(170px, 34vh, 260px);
+    height: clamp(165px, 32dvh, 240px);
+  }
+
+  .fighter-sprite-stack {
+    width: min(68vw, 300px);
+  }
+
+  .charge-orb {
+    left: 6%;
+    top: 40%;
+    width: 72px;
+    height: 72px;
+  }
+
+  .hadouken-wave {
+    left: auto;
+    right: 2%;
+    top: 52%;
+    width: min(56vw, 240px);
+    transform: translateY(-50%) translateX(-28%) scale(0.45);
+  }
+
+  .hadouken-intro.phase-fire .hadouken-wave {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+
+  .hadouken-intro.phase-explosion .hadouken-wave {
+    opacity: 0;
+    transform: translateY(-50%) translateX(8%) scale(1.24);
+  }
+
+  .wave-callout {
+    font-size: 1rem;
+    padding: 4px 13px;
+  }
+
+  .showcase-visual {
+    height: 290px;
+  }
+
+  .showcase-sprite {
+    max-height: 265px;
+  }
+
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-secondary,
+  .hero-cta-row .btn-ghost {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .hero-metrics,
@@ -1728,7 +1835,8 @@ body:not(.intro-active) .portfolio-shell {
   }
 
   .stat-row {
-    grid-template-columns: 1fr 84px 24px;
+    grid-template-columns: minmax(0, 1fr) 74px 24px;
+    gap: 8px;
   }
 }
 

@@ -199,23 +199,25 @@
       introRaf = requestAnimationFrame(renderIntroCanvas);
     }
 
+    const isMobile = window.innerWidth <= 760;
+
     // Phase 1: Clinician Stance
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-charge');
-      spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.52, 24, 0.45);
+      spawnBurst(window.innerWidth * (isMobile ? 0.36 : 0.25), window.innerHeight * 0.52, 24, 0.45);
     }, 100));
 
     // Phase 2: Hadouken Domain Transformation
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
       hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
-      spawnBurst(window.innerWidth * 0.38, window.innerHeight * 0.5, 45, 0.9);
+      spawnBurst(window.innerWidth * (isMobile ? 0.62 : 0.38), window.innerHeight * 0.52, 45, 0.9);
     }, 1700));
 
     // Phase 3: Explosion & Transformation
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-explosion', 'shake-impact');
-      spawnBurst(window.innerWidth * 0.54, window.innerHeight * 0.5, 95, 1.35);
+      spawnBurst(window.innerWidth * 0.52, window.innerHeight * 0.52, 95, 1.35);
     }, 2750));
 
     // Phase 4: Senior Business Analyst Role
