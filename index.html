@@ -21,15 +21,17 @@
     <!-- Arcade HUD Top Bar -->
     <div class="hud-bar">
       <div class="hud-player">
-        <div class="hud-tag">P1 // DR. SHASHIKANTH VYDYULA</div>
-        <div class="hud-meter-wrap">
-          <div class="hud-meter-fill" id="hud-meter-fill"></div>
+        <div class="hud-tag">DR. SHASHIKANTH VYDYULA</div>
+        <div class="hud-role-track" aria-label="Role transformation indicator">
+          <span class="hud-role-chip active" id="hud-chip-1">1. Dental Surgeon</span>
+          <span class="hud-role-arrow">&rlarr;</span>
+          <span class="hud-role-chip" id="hud-chip-2">2. Senior Business Analyst</span>
         </div>
-        <div class="hud-role-label" id="hud-role-label">CLASS: DENTAL SURGEON (8 YRS CLINICAL)</div>
+        <div class="hud-role-label" id="hud-role-label">ROLE: DENTAL SURGEON (8 YRS CLINICAL)</div>
       </div>
 
       <div class="hud-center">
-        <span class="hud-stage-badge" id="hud-stage-badge">CHAPTER I // DENTAL SURGEON</span>
+        <span class="hud-stage-badge" id="hud-stage-badge">FORM 1 // DENTAL SURGEON</span>
       </div>
 
       <div class="hud-controls">
@@ -184,7 +186,7 @@
           <!-- Interactive Hero Fighter Showcase Card -->
           <div class="hero-showcase" id="hero-showcase">
             <div class="showcase-header">
-              <span class="showcase-mode" id="showcase-mode-badge">CHAPTER II // SENIOR BUSINESS ANALYST</span>
+              <span class="showcase-mode" id="showcase-mode-badge">FORM 2 // SENIOR BUSINESS ANALYST</span>
               <span class="showcase-lvl" id="showcase-lvl">7+ YRS HEALTHCARE IT</span>
             </div>
 
@@ -195,32 +197,32 @@
               <img src="images/analyst-evolved.png" alt="Senior Business Analyst form" class="showcase-sprite sprite-analyst active" id="hero-sprite-analyst" />
             </div>
 
-            <div class="showcase-stats">
+            <div class="showcase-stats" id="showcase-stats">
               <div class="stat-row">
-                <span>Medicaid COB &amp; Payment Integrity</span>
+                <span class="stat-label">Medicaid COB &amp; Payment Integrity</span>
                 <div class="stat-track"><div class="stat-bar" style="--w: 99%;"></div></div>
                 <span class="stat-num">99</span>
               </div>
               <div class="stat-row">
-                <span>BRD / FRD &amp; Business Rules</span>
+                <span class="stat-label">BRD / FRD &amp; Business Rules</span>
                 <div class="stat-track"><div class="stat-bar bar-gold" style="--w: 97%;"></div></div>
                 <span class="stat-num">97</span>
               </div>
               <div class="stat-row">
-                <span>Gap, Root-Cause &amp; Regulatory Analysis</span>
+                <span class="stat-label">Gap, Root-Cause &amp; Regulatory Analysis</span>
                 <div class="stat-track"><div class="stat-bar" style="--w: 95%;"></div></div>
                 <span class="stat-num">95</span>
               </div>
               <div class="stat-row">
-                <span>Provider Workflows &amp; Coding Fluency</span>
+                <span class="stat-label">Provider Workflows &amp; Coding Fluency</span>
                 <div class="stat-track"><div class="stat-bar bar-gold" style="--w: 94%;"></div></div>
                 <span class="stat-num">94</span>
               </div>
             </div>
 
             <div class="showcase-footer">
-              <button type="button" class="form-switch-btn" data-form="clinician">Dental Surgeon</button>
-              <button type="button" class="form-switch-btn active" data-form="analyst">Senior BA</button>
+              <button type="button" class="form-switch-btn" data-form="clinician">Form 1: Dental Surgeon</button>
+              <button type="button" class="form-switch-btn active" data-form="analyst">Form 2: Senior BA</button>
             </div>
           </div>
         </div>

@@ -151,7 +151,7 @@ img {
 }
 
 .hud-player {
-  max-width: 340px;
+  max-width: 420px;
 }
 
 .hud-tag {
@@ -162,30 +162,41 @@ img {
   margin-bottom: 6px;
 }
 
-.hud-meter-wrap {
-  height: 12px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1.5px solid rgba(34, 211, 238, 0.55);
-  border-radius: 3px;
-  transform: skewX(-16deg);
-  overflow: hidden;
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+.hud-role-track {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
-.hud-meter-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--teal), var(--cyan));
-  transition: background 0.8s ease, filter 0.6s ease;
+.hud-role-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-muted);
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.hadouken-intro.phase-fire .hud-meter-fill {
-  background: linear-gradient(90deg, var(--teal), var(--cyan), var(--gold-bright));
-  filter: brightness(1.15);
+.hud-role-chip.active {
+  border-color: rgba(34, 211, 238, 0.75);
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--text-main);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.26);
 }
 
-.hadouken-intro.phase-evolved .hud-meter-fill {
-  background: linear-gradient(90deg, var(--cyan), var(--gold), var(--gold-bright));
+.hud-role-chip.active-gold {
+  border-color: rgba(245, 158, 11, 0.75);
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--gold-bright);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.28);
+}
+
+.hud-role-arrow {
+  color: var(--cyan);
+  font-size: 0.85rem;
 }
 
 .hud-role-label {
@@ -914,6 +925,7 @@ body:not(.intro-active) .portfolio-shell {
   width: var(--w);
   border-radius: 999px;
   background: linear-gradient(90deg, var(--teal), var(--cyan));
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stat-bar.bar-gold {

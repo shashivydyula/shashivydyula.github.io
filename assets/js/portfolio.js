@@ -7,6 +7,8 @@
   const replayMobileBtn = document.getElementById('replay-intro-mobile');
   const hudStageBadge = document.getElementById('hud-stage-badge');
   const hudRoleLabel = document.getElementById('hud-role-label');
+  const hudChip1 = document.getElementById('hud-chip-1');
+  const hudChip2 = document.getElementById('hud-chip-2');
   const calloutSub = document.getElementById('callout-sub');
   const calloutMain = document.getElementById('callout-main');
   const comboPills = document.querySelectorAll('.combo-pill');
@@ -16,8 +18,24 @@
   const heroAnalyst = document.getElementById('hero-sprite-analyst');
   const heroModeBadge = document.getElementById('showcase-mode-badge');
   const heroLvlBadge = document.getElementById('showcase-lvl');
+  const heroStatsRows = document.querySelectorAll('#showcase-stats .stat-row');
   const heroTransformBtn = document.getElementById('hero-transform-btn');
   const formSwitchBtns = document.querySelectorAll('.form-switch-btn');
+
+  const ROLE_SKILLS = {
+    clinician: [
+      { label: 'Clinical Diagnostics & Treatment Plan', val: 98 },
+      { label: 'Restorative & Prosthetic Procedures', val: 96 },
+      { label: 'Clinical Documentation & Authorisations', val: 95 },
+      { label: 'Patient Care & Staff Supervision', val: 94 }
+    ],
+    analyst: [
+      { label: 'Medicaid COB & Payment Integrity', val: 99 },
+      { label: 'BRD / FRD & Business Rules', val: 97 },
+      { label: 'Gap, Root-Cause & Regulatory Analysis', val: 95 },
+      { label: 'Provider Workflows & Coding Fluency', val: 94 }
+    ]
+  };
 
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
@@ -177,8 +195,10 @@
     document.body.classList.add('intro-active');
     introEl.classList.remove('is-hidden', 'phase-charge', 'phase-fire', 'phase-explosion', 'phase-evolved', 'shake-impact');
 
-    hudStageBadge.textContent = 'CHAPTER I // DENTAL SURGEON';
+    hudStageBadge.textContent = 'FORM 1 // DENTAL SURGEON';
     hudRoleLabel.textContent = 'ROLE: DENTAL SURGEON (8 YRS CLINICAL)';
+    hudChip1?.classList.add('active');
+    hudChip2?.classList.remove('active', 'active-gold');
     calloutSub.textContent = 'CLINICAL PRACTICE TO HEALTHCARE IT';
     calloutMain.textContent = 'HADOUKEN!';
     setComboStep(1);
@@ -193,10 +213,10 @@
       spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.52, 24, 0.45);
     }, 100));
 
-    // Phase 2: Hadouken Domain Shift
+    // Phase 2: Hadouken Domain Transformation
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
-      hudStageBadge.textContent = 'HADOUKEN // DOMAIN TRANSITION';
+      hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
       setComboStep(2);
       spawnBurst(window.innerWidth * 0.38, window.innerHeight * 0.5, 45, 0.9);
     }, 1700));
@@ -207,12 +227,14 @@
       spawnBurst(window.innerWidth * 0.54, window.innerHeight * 0.5, 95, 1.35);
     }, 2750));
 
-    // Phase 4: Senior Business Analyst Chapter
+    // Phase 4: Senior Business Analyst Role
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-evolved');
-      hudStageBadge.textContent = 'CHAPTER II // SENIOR BUSINESS ANALYST';
+      hudStageBadge.textContent = 'FORM 2 // SENIOR BUSINESS ANALYST';
       hudRoleLabel.textContent = 'ROLE: SENIOR BUSINESS ANALYST (7+ YRS IT)';
-      calloutSub.textContent = 'DUAL EXPERTISE // DR. SHASHIKANTH';
+      hudChip1?.classList.remove('active');
+      hudChip2?.classList.add('active', 'active-gold');
+      calloutSub.textContent = 'TRANSFORMATION // DR. SHASHIKANTH';
       calloutMain.textContent = 'BUSINESS ANALYST!';
       setComboStep(3);
       spawnBurst(window.innerWidth * 0.72, window.innerHeight * 0.48, 55, 0.85);
@@ -263,10 +285,21 @@
     const isClinician = form === 'clinician';
     heroClinician.classList.toggle('active', isClinician);
     heroAnalyst.classList.toggle('active', !isClinician);
-    heroModeBadge.textContent = isClinician ? 'CHAPTER I // DENTAL SURGEON' : 'CHAPTER II // SENIOR BUSINESS ANALYST';
+    heroModeBadge.textContent = isClinician ? 'FORM 1 // DENTAL SURGEON' : 'FORM 2 // SENIOR BUSINESS ANALYST';
     if (heroLvlBadge) {
       heroLvlBadge.textContent = isClinician ? '8 YRS CLINICAL' : '7+ YRS HEALTHCARE IT';
     }
+    const skills = isClinician ? ROLE_SKILLS.clinician : ROLE_SKILLS.analyst;
+    heroStatsRows.forEach((row, idx) => {
+      const item = skills[idx];
+      if (!item) return;
+      const labelEl = row.querySelector('.stat-label');
+      const barEl = row.querySelector('.stat-bar');
+      const numEl = row.querySelector('.stat-num');
+      if (labelEl) labelEl.textContent = item.label;
+      if (barEl) barEl.style.setProperty('--w', `${item.val}%`);
+      if (numEl) numEl.textContent = String(item.val);
+    });
     formSwitchBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.form === form);
     });
