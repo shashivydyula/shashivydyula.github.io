@@ -94,6 +94,25 @@
     });
   }
 
+  function spawnJetStream(x, y, count) {
+    const palette = ['#ffffff', '#67e8f9', '#22d3ee', '#fde047'];
+    for (let i = 0; i < count; i++) {
+      const spread = (Math.random() - 0.5) * 0.42;
+      const speed = 9 + Math.random() * 14;
+      particles.push({
+        x: x + (Math.random() - 0.5) * 26,
+        y: y + (Math.random() - 0.5) * 34,
+        vx: Math.cos(spread) * speed,
+        vy: Math.sin(spread) * speed,
+        size: 1.8 + Math.random() * 3.4,
+        alpha: 0.95,
+        decay: 0.022 + Math.random() * 0.02,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        shard: true
+      });
+    }
+  }
+
   function renderIntroCanvas() {
     if (!introCanvas || introEl.classList.contains('is-hidden')) {
       introRaf = null;
@@ -207,12 +226,23 @@
       spawnBurst(window.innerWidth * (isMobile ? 0.36 : 0.25), window.innerHeight * 0.52, 24, 0.45);
     }, 100));
 
-    // Phase 2: Hadouken Domain Transformation
+    // Phase 2: Hadouken Domain Transformation + Propulsive Jet Stream
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
       hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
-      spawnBurst(window.innerWidth * (isMobile ? 0.62 : 0.38), window.innerHeight * 0.52, 45, 0.9);
+      const fireX = window.innerWidth * (isMobile ? 0.42 : 0.36);
+      const fireY = window.innerHeight * 0.52;
+      spawnBurst(fireX, fireY, 34, 0.8);
+      spawnJetStream(fireX, fireY, 36);
     }, 1700));
+
+    timers.push(setTimeout(() => {
+      spawnJetStream(window.innerWidth * (isMobile ? 0.56 : 0.48), window.innerHeight * 0.52, 28);
+    }, 2050));
+
+    timers.push(setTimeout(() => {
+      spawnJetStream(window.innerWidth * (isMobile ? 0.68 : 0.58), window.innerHeight * 0.52, 28);
+    }, 2380));
 
     // Phase 3: Explosion & Transformation
     timers.push(setTimeout(() => {
