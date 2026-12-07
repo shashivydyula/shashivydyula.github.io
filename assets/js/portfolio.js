@@ -30,7 +30,7 @@
     ],
     analyst: [
       { label: 'Medicaid COB & Payment Integrity', val: 99 },
-      { label: 'BRD / FRD & Business Rules', val: 97 },
+      { label: 'BRD/FRD & Business Rules', val: 97 },
       { label: 'Gap, Root-Cause & Regulatory Analysis', val: 95 },
       { label: 'Provider Workflows & Coding Fluency', val: 94 }
     ]
@@ -229,7 +229,7 @@
     // Phase 2: Hadouken Domain Transformation + Propulsive Jet Stream
     timers.push(setTimeout(() => {
       introEl.classList.add('phase-fire');
-      hudStageBadge.textContent = 'HADOUKEN // TRANSFORMATION';
+      hudStageBadge.textContent = 'HADOUKEN TRANSFORMATION';
       const fireX = window.innerWidth * (isMobile ? 0.42 : 0.36);
       const fireY = window.innerHeight * 0.52;
       spawnBurst(fireX, fireY, 34, 0.8);

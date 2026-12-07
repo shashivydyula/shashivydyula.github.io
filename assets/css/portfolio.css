@@ -1507,6 +1507,10 @@ body:not(.intro-active) .portfolio-shell {
   background: rgba(30, 22, 62, 0.58);
 }
 
+.social-tile-wide {
+  grid-column: 1 / -1;
+}
+
 .social-tile-highlight i {
   color: #c4b5fd;
 }
