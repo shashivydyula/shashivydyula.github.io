@@ -29,7 +29,7 @@
       { label: 'Specialist Referrals & Supervision', val: 94 }
     ],
     analyst: [
-      { label: 'Medicaid COB & Payment Integrity', val: 99 },
+      { label: 'COB & Payment Integrity', val: 99 },
       { label: 'BRD/FRD & Business Rules', val: 97 },
       { label: 'Gap, Root-Cause & Regulatory Analysis', val: 95 },
       { label: 'Provider Workflows & Coding Fluency', val: 94 }

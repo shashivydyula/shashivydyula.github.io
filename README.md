@@ -2,7 +2,7 @@
 
 # Dr. Shashikanth Vydyula
 
-**Senior Business Analyst · US Healthcare Payer Systems · Medicaid COB & Payment Integrity**  
+**Senior Business Analyst · US Healthcare Payer Systems · Coordination of Benefits (COB) & Payment Integrity**  
 *BDS · Certified Scrum Product Owner (CSPO) · CBAP Trained (IIBA) · Hyderabad, India*
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-shashivydyula.github.io-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://shashivydyula.github.io/)
@@ -81,7 +81,7 @@ Having practiced dentistry for 8 years, I know provider workflows, clinical docu
 
 - **Requirements Engineering:** BRD & FRD Authoring · User Stories & Acceptance Criteria · RTM · Use Case Modelling · Business Rules Documentation · Functional Specifications
 - **Elicitation & Analysis:** Stakeholder Interviews · JAD Sessions · Gap Analysis · Root Cause Analysis · AS-IS/TO-BE Process Mapping · Impact Analysis
-- **US Healthcare Domain:** Medicaid & Medicare COB · Third Party Liability (TPL) · EOB Bypass · Pay-and-Chase · Pre-pay/Post-pay Payment Integrity · Overpayment Recovery · Claims Adjudication · CMS & State Medicaid Policy · CPT/HCPCS/ICD-10
+- **US Healthcare Domain:** Coordination of Benefits (COB) · Third Party Liability (TPL) · EOB Bypass · Pay-and-Chase · Pre-pay/Post-pay Payment Integrity · Overpayment Recovery · Claims Adjudication · CMS & State Medicaid Policy · CPT/HCPCS/ICD-10
 - **Delivery & Tools:** Agile/Scrum · Change Governance & RACI · UAT & Defect Triage · JIRA · Confluence · ServiceNow · Lucidchart · MS Visio · MS Excel · MS PowerPoint · SQL Query Interpretation & Power BI Validation
 
 ---
