@@ -44,16 +44,11 @@ My clinical background gives me working fluency in provider workflows, clinical 
 
 ## Education & Certifications
 
-### Education
-- **Bachelor of Dental Surgery (BDS)** (2013) — Kamineni Institute of Dental Sciences, Narketpally · Dr. NTR University of Health Sciences
-- **Intermediate (BiPC)** — Siddhartha Junior College, Vikarabad (2003)
-- **SSC** — St. Jude's High School, Vikarabad (2001)
-
-### Certifications
+- **Dentistry (BDS)** — Bachelor of Dental Surgery
 - **Certified Scrum Product Owner (CSPO)** — Scrum Alliance
 - **CBAP Trained (IIBA)** — 35 Professional Development Units
 - **Certified in Generative AI** & **AI-Powered Business Analyst**
-- **Google Data Analytics Professional Certificate** (Nov 2022) — [Verify on Credly](https://www.credly.com/badges/e7acf06d-3f97-4112-bab2-d18ba125990c/linked_in_profile)
+- **Google Data Analytics Professional Certificate** — [Verify on Credly](https://www.credly.com/badges/e7acf06d-3f97-4112-bab2-d18ba125990c/linked_in_profile)
 - **Child Nutrition & Cooking** — Stanford University
 
 ### Publications

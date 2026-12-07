@@ -399,6 +399,141 @@
     }
   });
 
+  // Animated Cosmic Transformation Favicon (Rotating Neutron Star + Bipolar Jets + Supernova Pulse)
+  function startCosmicFavicon() {
+    const faviconEl = document.getElementById('favicon');
+    if (!faviconEl || prefersReducedMotion) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let angle = 0;
+    let pulse = 0;
+    let timerId = null;
+
+    function drawFrame() {
+      angle += 0.22;
+      pulse += 0.14;
+
+      const phaseShift = (Math.sin(pulse * 0.5) + 1) * 0.5; // 0 = cyan clinical, 1 = gold analyst supernova
+      const jetColor = phaseShift > 0.5 ? '#fde047' : '#67e8f9';
+      const ringColor = phaseShift > 0.5 ? '#f59e0b' : '#22d3ee';
+      const burstRadius = 8 + Math.pow(Math.max(0, Math.sin(pulse)), 4) * 14;
+
+      ctx.clearRect(0, 0, 64, 64);
+
+      // Rounded cosmic background
+      ctx.fillStyle = '#050812';
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(0, 0, 64, 64, 14);
+      } else {
+        ctx.rect(0, 0, 64, 64);
+      }
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(32, 32);
+
+      // Supernova / energy flare aura
+      const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 28);
+      aura.addColorStop(0, '#ffffff');
+      aura.addColorStop(0.28, ringColor);
+      aura.addColorStop(1, 'rgba(5, 8, 18, 0)');
+      ctx.globalAlpha = 0.35 + phaseShift * 0.25;
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bipolar relativistic light jets (both directions from rotating poles)
+      ctx.save();
+      ctx.rotate(angle);
+      const jetGrad = ctx.createLinearGradient(-29, 0, 29, 0);
+      jetGrad.addColorStop(0, 'rgba(34, 211, 238, 0)');
+      jetGrad.addColorStop(0.32, jetColor);
+      jetGrad.addColorStop(0.5, '#ffffff');
+      jetGrad.addColorStop(0.68, jetColor);
+      jetGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+
+      ctx.globalAlpha = 0.92;
+      ctx.strokeStyle = jetGrad;
+      ctx.lineWidth = 4.5 + Math.sin(pulse) * 1.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-29, 0);
+      ctx.lineTo(29, 0);
+      ctx.stroke();
+
+      // Rotating tilted accretion disk
+      ctx.rotate(Math.PI / 2);
+      ctx.scale(1, 0.36);
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 19, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Supernova shockwave ring pulse
+      if (burstRadius > 10) {
+        ctx.globalAlpha = Math.max(0, 1 - (burstRadius - 8) / 14);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, burstRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Black hole event horizon + bright singularity core
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#02040a';
+      ctx.strokeStyle = jetColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      try {
+        faviconEl.type = 'image/png';
+        faviconEl.href = canvas.toDataURL('image/png');
+      } catch {
+        // Ignore if browser restricts favicon updates
+      }
+    }
+
+    function startLoop() {
+      if (timerId) return;
+      drawFrame();
+      timerId = setInterval(drawFrame, 95);
+    }
+
+    function stopLoop() {
+      if (!timerId) return;
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
+
+    startLoop();
+  }
+
+  startCosmicFavicon();
   startAmbientCanvas();
   playHadoukenIntro();
 })();

@@ -1452,8 +1452,12 @@ body:not(.intro-active) .portfolio-shell {
 /* Credentials Grid */
 .credentials-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.35fr 0.85fr;
   gap: 18px;
+}
+
+.cred-card-combined {
+  border-color: rgba(34, 211, 238, 0.34);
 }
 
 .cred-card {
