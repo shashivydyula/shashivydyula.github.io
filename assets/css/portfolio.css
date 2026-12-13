@@ -1502,6 +1502,26 @@ body:not(.intro-active) .portfolio-shell {
   font-weight: 600;
 }
 
+.pub-link {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: rgba(34, 211, 238, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.pub-link:hover {
+  color: var(--cyan);
+  text-decoration-color: var(--cyan);
+}
+
+.pub-link-icon {
+  font-size: 0.72em;
+  margin-left: 5px;
+  color: var(--cyan);
+  opacity: 0.85;
+}
+
 .social-tile-highlight {
   border-color: rgba(167, 139, 250, 0.48);
   background: rgba(30, 22, 62, 0.58);

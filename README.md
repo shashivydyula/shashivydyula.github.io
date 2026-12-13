@@ -52,9 +52,10 @@ Having practiced dentistry for 8 years, I know provider workflows, clinical docu
 - **Child Nutrition & Cooking:** Stanford University
 
 ### Publications
-- *Clinic to Corporate: A Practitioner's Roadmap to US Healthcare IT (Lite Edition)*, Practitioner Field Guide, December 2026
-- *A Healthy Gut Means A Healthy You: A Definitive Guide to the Gut Microbiome and Its Benefits*, Amazon, 2019
-- *A Case Report on Ameloblastoma*, Oral Health and Dental Management (SlideShare)
+- [*Clinic to Corporate: A Practitioner's Roadmap to US Healthcare IT (Lite Edition)*](https://payhip.com/b/x0wRz), Practitioner Field Guide, December 2026
+- [*A Healthy Gut Means A Healthy You: A Definitive Guide to the Gut Microbiome and Its Benefits*](https://www.amazon.in/dp/B082NLCF2C), Amazon, 2019
+- [*A Case Report on Ameloblastoma*](https://www.slideshare.net/slideshow/ameloblastoma-3571524/3571524), Oral Health and Dental Management · SlideShare
+- [*Oral Health and Dental Management*](https://www.slideshare.net/slideshow/oral-health-42134532/42134532), SlideShare
 
 ---
 
